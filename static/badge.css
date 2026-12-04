@@ -1,0 +1,39 @@
+.modal-badge{width:min(100%,560px)}
+.single-badge-wrap{padding:14px;background:#f7f8fa}
+.id-card{position:relative;width:85.6mm;height:121mm;max-width:none;flex:none;overflow:hidden;border:1px solid #dce5ed;border-radius:3.3mm;background:#fff;box-shadow:0 5px 20px #1f2a371a;color:#10284d;font-family:"DM Sans",Arial,sans-serif}
+.badge-header{position:absolute;inset:0 0 auto;height:25mm;background:linear-gradient(112deg,#064a7e 0%,#07558a 65%,#007594 100%);color:#fff}
+.badge-cap{position:absolute;top:3mm;left:50%;width:12mm;height:2.4mm;transform:translateX(-50%);border:1px solid #84b5ce;border-radius:3mm;background:#ffffff25}
+.badge-head-content{position:absolute;left:4mm;right:4mm;top:8mm;height:13mm;display:flex;align-items:center;gap:2.4mm}
+.badge-logo-frame{width:10mm;height:10mm;flex:0 0 10mm;border-radius:2.2mm;background:#fff;display:grid;place-items:center;overflow:hidden}
+.badge-logo{width:8mm;height:8mm;object-fit:contain}
+.badge-logo-fallback{width:8mm;height:8mm;border-radius:50%;display:grid;place-items:center;background:#edf7f6;color:#009b77;font-size:17pt}
+.badge-brand{min-width:0;flex:1;line-height:1.05}
+.badge-institution{font:800 12pt Manrope,sans-serif;letter-spacing:.15px;color:#fff}
+.badge-subtitle{margin-top:1mm;max-width:49mm;font:500 5.2pt/1.25 "DM Sans",sans-serif;color:#fff;white-space:normal}
+.badge-year{border:1px solid #66b1cd;border-radius:5mm;background:#ffffff20;padding:1.7mm 2.4mm;white-space:nowrap;color:#fff;font:700 7pt "DM Sans",sans-serif;letter-spacing:.35px}
+.badge-green-line{position:absolute;left:0;right:0;bottom:0;height:1.35mm;background:#00a77c}
+.badge-portrait{position:absolute;top:20mm;left:50%;transform:translateX(-50%);width:28mm;height:33mm;padding:1.2mm;border:1px solid #d4e0e7;border-radius:4mm;background:#fff;box-shadow:0 3mm 5mm #11345b24;overflow:hidden}
+.badge-photo,.badge-photo-empty{display:grid;width:100%;height:100%;object-fit:cover;object-position:center 35%;border-radius:2.5mm;background:linear-gradient(145deg,#e3eef4,#c9dae4);color:#246384;place-items:center;font:700 28pt Manrope,sans-serif}
+.badge-status{position:absolute;top:51mm;left:50%;transform:translateX(-50%);height:6.2mm;min-width:22mm;padding:0 3mm;border:1mm solid #fff;border-radius:5mm;background:#00a878;color:#fff;box-shadow:0 2mm 4mm #00966c35;display:grid;place-items:center;font:800 6.5pt "DM Sans",sans-serif;letter-spacing:.8px;white-space:nowrap}
+.badge-name{position:absolute;top:60.5mm;left:4mm;right:4mm;text-align:center;color:#07264f;font:800 13.2pt/1.12 Manrope,sans-serif;letter-spacing:-.35px;max-height:8.5mm;overflow:hidden}
+.badge-course{position:absolute;top:68.7mm;left:50%;transform:translateX(-50%);max-width:76mm;min-height:7mm;display:flex;align-items:center;gap:1.5mm;padding:1.1mm 3mm;border:1px solid #c6ddf3;border-radius:2.1mm;background:#eff7ff;color:#0560a1;white-space:nowrap}
+.badge-course-icon{font:700 11pt "DM Sans",sans-serif;color:#00a77c;line-height:.8}
+.badge-course-text{max-width:67mm;overflow:hidden;text-overflow:ellipsis;font:700 8pt "DM Sans",sans-serif}
+.badge-school-line{position:absolute;top:77mm;left:4mm;right:4mm;text-align:center;color:#667d9c;font:500 7pt "DM Sans",sans-serif;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.badge-fields{position:absolute;top:82.5mm;left:4.4mm;right:4.4mm;height:11.6mm;border:1px solid #dce6ef;border-radius:3mm;background:#f8fafc;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));align-items:center}
+.badge-field-cell{height:7mm;min-width:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:.9mm}
+.badge-field-cell+.badge-field-cell{border-left:1px solid #e1e8ef}
+.badge-field-label{color:#71839b;font:600 5.3pt "DM Sans",sans-serif;letter-spacing:.55px}
+.badge-field-value{max-width:100%;padding:0 1mm;color:#0a284d;font:700 7pt "DM Sans",sans-serif;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.badge-divider{position:absolute;top:98.4mm;left:4mm;right:4mm;border-top:1px dashed #cbd9e6}
+.badge-verification{position:absolute;top:101.2mm;left:4.4mm;right:4.4mm;display:flex;align-items:center;gap:3mm}
+.badge-qr{width:17.5mm;height:17.5mm;flex:0 0 17.5mm;border:1px solid #c8d8e7;border-radius:2.5mm;background:#fff;padding:1mm;display:grid;place-items:center;overflow:hidden}
+.badge-qr img{width:100%;height:100%;image-rendering:pixelated}
+.badge-qr-fallback{font-size:7pt;color:#17345a}
+.badge-verification-text{min-width:0;flex:1;display:flex;flex-direction:column;gap:1mm}
+.badge-active{display:flex;align-items:center;gap:1.5mm;color:#112b4c;font:700 7pt Manrope,sans-serif;white-space:nowrap}
+.badge-active i{width:1.6mm;height:1.6mm;flex:0 0 1.6mm;border-radius:50%;background:#00a878}
+.badge-scan{color:#74849a;font:400 5.8pt/1.35 "DM Sans",sans-serif}
+.badge-code{color:#075399;font:700 6.1pt "DM Sans",sans-serif;letter-spacing:.2px;white-space:nowrap}
+@media(max-width:540px){.single-badge-wrap{padding:10px 4px}.modal-badge .modal-footer{gap:8px}}
+@media print{.app-shell,.modal-backdrop,.toast{display:none!important}#print-area{display:grid!important;grid-template-columns:repeat(2,85.6mm);gap:5mm;align-content:start;justify-content:start;padding:5mm}#print-area .id-card{width:85.6mm;height:121mm;box-shadow:none!important;break-inside:avoid;page-break-inside:avoid;-webkit-print-color-adjust:exact;print-color-adjust:exact}@page{size:A4;margin:8mm}}

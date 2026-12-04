@@ -1,0 +1,166 @@
+<!doctype html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#f5f7f8">
+  <title>Badges stagiaires</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/styles.css">
+  <link rel="stylesheet" href="/badge.css">
+</head>
+<body>
+  <div class="app-shell">
+    <aside class="sidebar">
+      <a class="brand" href="#accueil" aria-label="Accueil">
+        <span class="brand-mark">F</span>
+        <span class="brand-copy"><strong>Forma<span>Card</span></strong><small>ESPACE ADMINISTRATION</small></span>
+      </a>
+      <div class="side-caption">MENU PRINCIPAL</div>
+      <nav class="main-nav" aria-label="Navigation principale">
+        <a href="#accueil" class="nav-link active"><span class="nav-icon">⌂</span>Vue d’ensemble</a>
+        <a href="#stagiaires" class="nav-link"><span class="nav-icon">♧</span>Stagiaires<span class="nav-count" id="nav-count">0</span></a>
+        <a href="/scan" class="nav-link"><span class="nav-icon">▦</span>Scanner de badges</a>
+        <a href="/absences" class="nav-link"><span class="nav-icon">◷</span>Présences / absences</a>
+      </nav>
+      <div class="sidebar-bottom">
+        <div class="help-card">
+          <div class="help-icon">✦</div>
+          <strong>Un badge, une identité.</strong>
+          <p>Des cartes claires pour votre établissement.</p>
+        </div>
+        <div class="profile-row">
+          <div class="profile-avatar">A</div>
+          <div><strong>Administration</strong><small>Gestionnaire</small></div>
+          <span class="profile-dots">···</span>
+        </div>
+      </div>
+    </aside>
+
+    <main class="main-content" id="accueil">
+      <header class="topbar">
+        <div class="breadcrumb">Espace de travail <span>/</span> <strong>Vue d’ensemble</strong></div>
+        <div class="top-actions">
+          <button class="icon-button" id="settings-open" title="Personnaliser les badges" aria-label="Personnaliser les badges">⚙</button>
+          <span class="top-divider"></span>
+          <div class="top-user"><span class="online-dot"></span><span>Bonjour, <strong>Admin</strong></span></div>
+        </div>
+      </header>
+
+      <section class="page-wrap">
+        <div class="welcome-row">
+          <div>
+            <p class="eyebrow"><span class="eyebrow-dot"></span> TABLEAU DE BORD</p>
+            <h1>Bonjour, bienvenue <span class="wave">✳</span></h1>
+            <p class="page-subtitle">Gérez les inscriptions et préparez les badges de vos stagiaires.</p>
+          </div>
+          <div class="welcome-actions">
+            <button class="button button-light" id="print-all" title="Imprimer tous les badges"><span class="button-symbol">▣</span> Imprimer les badges</button>
+            <button class="button button-primary" id="add-trainee"><span class="plus">＋</span> Nouveau stagiaire</button>
+          </div>
+        </div>
+
+        <div class="stats-grid">
+          <article class="stat-card">
+            <div class="stat-head"><span>Total stagiaires</span><span class="stat-icon violet">♧</span></div>
+            <div class="stat-value" id="stat-total">0</div>
+            <div class="stat-note">inscrits dans le système</div>
+            <div class="stat-decoration decoration-violet"></div>
+          </article>
+          <article class="stat-card">
+            <div class="stat-head"><span>Filières représentées</span><span class="stat-icon green">◈</span></div>
+            <div class="stat-value" id="stat-tracks">0</div>
+            <div class="stat-note">formations différentes</div>
+            <div class="stat-decoration decoration-green"></div>
+          </article>
+          <article class="stat-card">
+            <div class="stat-head"><span>Badges prêts</span><span class="stat-icon orange">▣</span></div>
+            <div class="stat-value" id="stat-badges">0</div>
+            <div class="stat-note">prêts à être imprimés</div>
+            <div class="stat-decoration decoration-orange"></div>
+          </article>
+        </div>
+
+        <section class="roster-panel" id="stagiaires">
+          <div class="panel-heading">
+            <div><h2>Liste des stagiaires</h2><p>Consultez les inscriptions et créez des badges en quelques clics.</p></div>
+            <button class="text-button" id="export-csv" title="Télécharger la liste en CSV">↓ <span>Exporter</span></button>
+          </div>
+          <div class="table-toolbar">
+            <label class="search-box"><span>⌕</span><input id="search" type="search" placeholder="Rechercher un stagiaire, une filière…" autocomplete="off"></label>
+            <div class="table-tools"><span class="rows-label" id="rows-label">0 stagiaire</span><button class="filter-button" id="refresh" title="Actualiser">↻ <span>Actualiser</span></button></div>
+          </div>
+          <div class="table-scroll">
+            <table>
+              <thead><tr><th>STAGIAIRE</th><th>FILIÈRE</th><th>GROUPE</th><th>MATRICULE</th><th>INSCRIPTION</th><th><span class="sr-only">Actions</span></th></tr></thead>
+              <tbody id="trainee-rows"></tbody>
+            </table>
+            <div class="empty-state" id="empty-state" hidden>
+              <div class="empty-illustration"><span>♧</span><i>＋</i></div>
+              <h3 id="empty-title">Votre liste est prête à commencer</h3>
+              <p id="empty-text">Ajoutez votre premier stagiaire pour générer son badge.</p>
+              <button class="button button-primary button-small" id="empty-add"><span class="plus">＋</span> Ajouter un stagiaire</button>
+            </div>
+          </div>
+          <div class="table-footer"><span id="table-summary">Affichage de 0 stagiaire</span><span class="footer-dot"></span><span>Base de données locale</span></div>
+        </section>
+
+        <footer class="page-footer"><span>FormaCard <span class="footer-year">© 2026</span></span><span>Gestion des cartes d’identité des stagiaires</span></footer>
+      </section>
+    </main>
+  </div>
+
+  <div class="modal-backdrop" id="trainee-modal" hidden>
+    <section class="modal modal-form" role="dialog" aria-modal="true" aria-labelledby="form-title">
+      <div class="modal-heading"><div><p class="eyebrow">DOSSIER STAGIAIRE</p><h2 id="form-title">Nouvelle inscription</h2><p class="modal-subtitle">Les informations serviront à personnaliser son badge.</p></div><button class="close-button" data-close="trainee-modal" aria-label="Fermer">×</button></div>
+      <form id="trainee-form">
+        <input type="hidden" name="id">
+        <div class="form-grid">
+          <label class="field field-wide"><span>Nom complet <b>*</b></span><input name="nom_complet" required maxlength="120" placeholder="Ex. Lina El Amrani"></label>
+          <label class="field"><span>Filière <b>*</b></span><input name="filiere" required maxlength="120" placeholder="Ex. Développement Digital"></label>
+          <label class="field"><span>Établissement</span><input name="etablissement" maxlength="120" placeholder="Ex. ISTA NTIC"></label>
+          <label class="field"><span>Diplôme / qualification</span><input name="qualification" maxlength="120" placeholder="Ex. Technicien Spécialisé"></label>
+          <label class="field"><span>Groupe / classe</span><input name="groupe" maxlength="64" placeholder="Ex. DEV-201"></label>
+          <label class="field"><span>N° CEF</span><input name="cef" maxlength="32" placeholder="Numéro du stagiaire"></label>
+          <label class="field"><span>N° CIN</span><input name="cin" maxlength="32" placeholder="Facultatif"></label>
+          <label class="field"><span>Validité du badge</span><input name="validite" type="month"></label>
+          <label class="field"><span>Date de naissance</span><input name="date_naissance" type="date"></label>
+          <label class="field"><span>Date d’inscription</span><input name="date_inscription" type="date"></label>
+          <div class="field field-wide"><span>Photo du stagiaire</span><label class="upload-box" for="photo-input"><span class="upload-icon">↥</span><span><strong>Choisir une photo</strong><small>JPG, PNG ou WebP · ajout facultatif</small></span><span class="upload-filename" id="photo-name">Aucun fichier</span><input id="photo-input" type="file" accept="image/jpeg,image/png,image/webp" hidden></label></div>
+        </div>
+        <div class="form-error" id="form-error" role="alert" hidden></div>
+        <div class="modal-footer"><span><b>*</b> Champs obligatoires</span><div><button type="button" class="button button-light" data-close="trainee-modal">Annuler</button><button class="button button-primary" id="save-trainee" type="submit">Enregistrer le stagiaire</button></div></div>
+      </form>
+    </section>
+  </div>
+
+  <div class="modal-backdrop" id="badge-modal" hidden>
+    <section class="modal modal-badge" role="dialog" aria-modal="true" aria-labelledby="badge-title">
+      <div class="modal-heading"><div><p class="eyebrow">APERÇU DU BADGE</p><h2 id="badge-title">Carte stagiaire</h2><p class="modal-subtitle">Badge vertical · 85,6 × 121 mm</p></div><button class="close-button" data-close="badge-modal" aria-label="Fermer">×</button></div>
+      <div class="single-badge-wrap" id="badge-preview"></div>
+      <div class="modal-footer"><span class="print-hint">Imprimez à l’échelle 100 % pour conserver le format.</span><div><button type="button" class="button button-light" data-close="badge-modal">Fermer</button><button type="button" class="button button-primary" id="print-one">▣ Imprimer ce badge</button></div></div>
+    </section>
+  </div>
+
+  <div class="modal-backdrop" id="settings-modal" hidden>
+    <section class="modal modal-settings" role="dialog" aria-modal="true" aria-labelledby="settings-title">
+      <div class="modal-heading"><div><p class="eyebrow">PERSONNALISATION</p><h2 id="settings-title">Identité de l’établissement</h2><p class="modal-subtitle">Ces éléments apparaîtront sur les badges imprimés.</p></div><button class="close-button" data-close="settings-modal" aria-label="Fermer">×</button></div>
+      <form id="settings-form">
+        <label class="field"><span>Nom à afficher</span><input name="institution" maxlength="80" placeholder="OFPPT"></label>
+        <label class="field settings-upload-field"><span>Nom complet de l’organisme</span><input name="subtitle" maxlength="120" placeholder="Office de la Formation Professionnelle et de la Promotion du Travail"></label>
+        <label class="field settings-upload-field"><span>Année de formation</span><input name="academicYear" maxlength="16" placeholder="2026 / 2027"></label>
+        <div class="field settings-upload-field"><span>Logo de l’établissement</span><label class="upload-box" for="logo-input"><span class="upload-icon">↥</span><span><strong>Choisir un logo</strong><small>Image carrée conseillée · JPG ou PNG</small></span><span class="upload-filename" id="logo-name">Aucun logo</span><input id="logo-input" type="file" accept="image/jpeg,image/png,image/webp" hidden></label></div>
+        <div class="form-error" id="settings-error" role="alert" hidden></div>
+        <div class="modal-footer"><button type="button" class="button button-light" data-close="settings-modal">Annuler</button><button class="button button-primary" type="submit">Enregistrer</button></div>
+      </form>
+    </section>
+  </div>
+
+  <div id="print-area" aria-hidden="true"></div>
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+  <script src="/qrcode.js" defer></script>
+  <script src="/app.js" defer></script>
+</body>
+</html>

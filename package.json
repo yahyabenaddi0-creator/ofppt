@@ -1,0 +1,10 @@
+{
+  "name": "formacard-stagiaires",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Gestion locale des inscriptions et badges des stagiaires",
+  "scripts": {
+    "dev": "py -3 app.py",
+    "start": "py -3 app.py"
+  }
+}

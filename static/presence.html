@@ -1,0 +1,40 @@
+<!doctype html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="theme-color" content="#07558a">
+  <title>Présence du stagiaire · OFPPT</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/attendance.css">
+</head>
+<body>
+  <header class="attendance-top"><a class="attendance-brand" href="/"><span class="attendance-mark">O</span><span><strong>OFPPT</strong><small>Gestion des présences</small></span></a><span class="attendance-tag">ESPACE STAGIAIRE</span></header>
+  <main class="presence-main">
+    <p class="attendance-eyebrow">CARTE DE STAGIAIRE</p>
+    <h1>Présence &amp; absences</h1>
+    <p class="attendance-intro">Consultez votre situation et confirmez votre présence du jour.</p>
+    <section class="trainee-card" id="trainee-card" hidden>
+      <div class="trainee-summary"><div class="trainee-photo" id="trainee-photo">O</div><div class="trainee-info"><span class="trainee-id" id="trainee-id"></span><h2 id="trainee-name"></h2><p id="trainee-course"></p></div></div>
+      <div class="today-status" id="today-status"></div>
+      <div class="checkin-row"><div><strong id="today-date"></strong><small id="today-message">Aucune présence enregistrée pour aujourd’hui.</small></div><button class="attendance-button" id="checkin-button" type="button">Confirmer ma présence</button></div>
+    </section>
+    <section class="attendance-stats" id="attendance-stats" hidden>
+      <article><span class="stat-dot present-dot"></span><strong id="count-present">0</strong><small>Présences ce mois</small></article>
+      <article><span class="stat-dot absent-dot"></span><strong id="count-absent">0</strong><small>Absences ce mois</small></article>
+      <article><span class="stat-dot late-dot"></span><strong id="count-late">0</strong><small>Retards ce mois</small></article>
+    </section>
+    <section class="history-card" id="history-card" hidden>
+      <div class="history-heading"><div><h2>Historique récent</h2><p>Les 20 dernières journées renseignées</p></div><span class="history-month" id="history-month"></span></div>
+      <div class="history-list" id="history-list"></div>
+    </section>
+    <section class="loading-card" id="loading-card">Chargement de votre dossier…</section>
+    <section class="loading-card error-card" id="error-card" hidden><strong>Dossier introuvable</strong><p id="error-message">Vérifiez que le QR code correspond à une carte active.</p><a href="/">Retour à l’accueil</a></section>
+    <footer class="attendance-foot">En cas d’erreur dans votre dossier, contactez votre administration.</footer>
+  </main>
+  <div class="attendance-toast" id="toast" role="status" aria-live="polite"></div>
+  <script src="/presence.js" defer></script>
+</body>
+</html>

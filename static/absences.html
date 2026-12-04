@@ -1,0 +1,41 @@
+<!doctype html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="theme-color" content="#07558a">
+  <title>Présences et absences · OFPPT</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/attendance.css">
+</head>
+<body>
+  <header class="attendance-top"><a class="attendance-brand" href="/"><span class="attendance-mark">O</span><span><strong>OFPPT</strong><small>Gestion des présences</small></span></a><a class="back-link" href="/scan">Ouvrir le scanner QR →</a></header>
+  <main class="admin-main">
+    <p class="attendance-eyebrow">SUIVI QUOTIDIEN</p>
+    <div class="admin-title-row"><div><h1>Présences &amp; absences</h1><p class="attendance-intro">Enregistrez le statut de chaque stagiaire ou consultez les pointages faits avec le QR code.</p></div><button class="admin-button secondary-button" id="export-attendance">↓ Exporter la journée</button></div>
+    <section class="admin-toolbar"><label class="date-picker"><span>Date du suivi</span><input id="date-filter" type="date"></label><label class="admin-search"><span>⌕</span><input id="search" type="search" placeholder="Rechercher nom, matricule, groupe…"></label><button class="admin-button secondary-button" id="refresh">↻ Actualiser</button></section>
+    <section class="summary-grid">
+      <article class="summary-card"><small>Inscrits</small><strong id="count-total">0</strong></article>
+      <article class="summary-card"><small>Présents</small><strong class="text-present" id="count-present">0</strong></article>
+      <article class="summary-card"><small>Absents</small><strong class="text-absent" id="count-absent">0</strong></article>
+      <article class="summary-card"><small>En retard</small><strong class="text-late" id="count-late">0</strong></article>
+      <article class="summary-card"><small>À renseigner</small><strong class="text-empty" id="count-unmarked">0</strong></article>
+    </section>
+    <section class="admin-panel">
+      <div class="admin-panel-heading"><div><h2>Liste de la classe</h2><p id="list-description">Choisissez un statut et enregistrez chaque ligne.</p></div><span class="record-count" id="record-count">0 stagiaire</span></div>
+      <div class="admin-table-wrap">
+        <table class="attendance-table">
+          <thead><tr><th>STAGIAIRE</th><th>MATRICULE / GROUPE</th><th>STATUT</th><th>HEURE / JUSTIFICATION</th><th><span class="sr-only">Action</span></th></tr></thead>
+          <tbody id="attendance-rows"></tbody>
+        </table>
+        <div class="admin-empty" id="admin-empty" hidden><strong id="empty-title">Aucun stagiaire inscrit</strong><p id="empty-message">Les dossiers apparaîtront ici après leur inscription.</p></div>
+      </div>
+    </section>
+    <footer class="attendance-foot admin-foot">Le QR code ouvre la fiche individuelle du stagiaire et permet de pointer sa présence.</footer>
+  </main>
+  <div class="attendance-toast" id="toast" role="status" aria-live="polite"></div>
+  <script src="/absences.js" defer></script>
+</body>
+</html>

@@ -1,0 +1,40 @@
+<!doctype html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="theme-color" content="#07558a">
+  <title>Scanner les badges · OFPPT</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/attendance.css">
+</head>
+<body>
+  <header class="attendance-top"><a class="attendance-brand" href="/"><span class="attendance-mark">O</span><span><strong>OFPPT</strong><small>Pointage des stagiaires</small></span></a><a class="back-link" href="/absences">Voir les présences →</a></header>
+  <main class="scanner-main">
+    <p class="attendance-eyebrow">POINTAGE PAR QR CODE</p>
+    <div class="scanner-title-row"><div><h1>Scanner les badges</h1><p class="attendance-intro">Chaque badge lu enregistre automatiquement le stagiaire comme présent.</p></div><span class="scanner-live"><i></i> SCAN EN DIRECT</span></div>
+    <section class="scanner-controls">
+      <label class="date-picker"><span>Date du pointage</span><input id="scan-date" type="date"></label>
+      <label class="date-picker group-picker"><span>Groupe / classe</span><select id="scan-group"><option value="*">Tous les groupes</option></select></label>
+      <div class="session-actions"><button class="admin-button" id="start-session" type="button">Démarrer le pointage</button><button class="admin-button close-session" id="close-session" type="button" disabled>Clôturer et noter les absents</button></div>
+    </section>
+    <section class="scan-status-panel" id="session-panel"><div><span class="session-dot"></span><strong id="session-title">Chargement du pointage…</strong><p id="session-message">Sélectionnez le groupe, puis démarrez le pointage.</p></div><div class="scan-progress"><strong id="scan-count">0 / 0</strong><small>badges lus</small></div></section>
+    <div class="scanner-layout">
+      <section class="camera-card">
+        <div class="camera-heading"><div><h2>Lecteur de badge</h2><p>Placez le QR code au centre de l’image.</p></div><span class="camera-icon">▦</span></div>
+        <div class="camera-view" id="camera-view"><video id="camera-video" playsinline muted></video><div class="camera-placeholder" id="camera-placeholder"><span>▦</span><strong>Caméra inactive</strong><small>Démarrez le pointage pour activer le scanner.</small></div><div class="scan-frame" id="scan-frame" hidden><i></i><i></i><i></i><i></i><div class="scan-line"></div></div></div>
+        <div class="camera-actions"><button class="admin-button" id="camera-start" type="button" disabled>Activer la caméra</button><button class="admin-button secondary-button" id="camera-stop" type="button" hidden>Arrêter la caméra</button><label class="admin-button secondary-button image-scan-button" for="qr-image">Lire une image QR</label><input id="qr-image" type="file" accept="image/*" capture="environment" hidden></div>
+        <p class="camera-hint" id="camera-hint">Autorisez l’accès à la caméra. Vous pouvez aussi importer une photo du badge.</p>
+      </section>
+      <section class="scan-result-card"><div class="result-heading"><div><h2>Derniers scans</h2><p>Présences enregistrées pour cette session.</p></div><span class="result-counter" id="result-counter">0</span></div><div class="scan-result" id="scan-result"><span class="result-placeholder">En attente du premier badge…</span></div><div class="recent-list" id="recent-scans"></div></section>
+    </div>
+    <section class="scanner-note"><span>i</span><p>À la clôture, les stagiaires de ce groupe dont le badge n’a pas été scanné seront automatiquement marqués absents. Les absences justifiées restent conservées.</p></section>
+    <footer class="attendance-foot">Pointez un groupe à la fois si les stagiaires arrivent à des horaires différents.</footer>
+  </main>
+  <div class="attendance-toast" id="toast" role="status" aria-live="polite"></div>
+  <script src="/jsQR.js" defer></script>
+  <script src="/scanner.js" defer></script>
+</body>
+</html>
